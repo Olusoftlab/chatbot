@@ -20,12 +20,21 @@ const useChatBot=()=>{
 
        try {
         
-           const res=await axios.post("/api/chat",{
+           const res=await axios.post("https://api.groq.com/openai/v1/chat/completions",{
 
                model:"openai/gpt-oss-20b",
                messages:[{role:"user", content:message}]
 
            },
+
+           {
+
+              headers:{
+
+                  Authorization:`Bearer ${import.meta.env.VITE_GROQ_API_KEY}`,
+                  "Content-Type":"application/json"
+              }
+           }
            
         )
 
